@@ -1,0 +1,1 @@
+* Grundsätzliche Architektur Dokumentieren (Struktur würde ich vorgeben)

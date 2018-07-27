@@ -1,3 +1,12 @@
+
+* [Framework Extension HowTos](#framework-extension-howtos)
+   
+* [How to create a new context class](#how-to-create-a-new-context-class)
+
+* [App-Developer HowTos](#app-developer-howtos)
+
+   * [Getting Started](#getting-started)
+
 # Framework Extension HowTos
 
 ## How to create a new context class

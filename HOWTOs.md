@@ -6,11 +6,13 @@
    * [Getting Started](#getting-started)
       * [Initialization](#initialization)
       * [Creating a configuration](#creating-a-configuration)
-      * [Managing context and rules](#managing-context-and-rules)
-      * [Persisting context information](#persisting-context-information)
-      * [Handling matching-rules](#handling-matching-rules)
-      * [Storage of a file](#storage-of-a-file)
-      * [Keeping track of the upload state](#keeping-track-of-the-upload-state)
+         * [Managing context and rules](#managing-context-and-rules)
+         * [Persisting context information](#persisting-context-information)
+         * [Handling matching-rules](#handling-matching-rules)
+      * [Storage of a file (`.store()`)](#storage-of-a-file-store)
+         * [Keeping track of the upload state](#keeping-track-of-the-upload-state)
+      * [Retrieving a file (`.get()`)](#retrieving-a-file-get)
+         * [Keeping track of the download state](#keeping-track-of-the-download-state)
 
 # Framework Extension HowTos
 
@@ -140,7 +142,7 @@ ruleMgr.clearRules();
 ```
 
 
-### Storage of a file
+### Storage of a file (`.store()`)
 
 To store a file, the framework needs
 
@@ -174,3 +176,7 @@ SingleUploadDoneEvent - Published once the upload to the storage node has finish
 UploadFailedEvent - Published when an upload attempt failed.
 UploadFailedPermanentlyEvent - Published, when the upload failed permanently (after 3 attempts).
 ```
+
+### Retrieving a file (`.get()`)
+
+#### Keeping track of the download state

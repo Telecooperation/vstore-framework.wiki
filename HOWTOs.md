@@ -4,8 +4,8 @@
 
 * __[App-Developer HowTos](#app-developer-howtos)__
    * [Compiling the Framework](#compiling-the-framework)
-      * [as a library](#as-a-library)
-      * [as a runnable jar](#as-a-runnable-jar) 
+      * [Compile as a library](#compile-as-a-library)
+      * [Compile as a runnable jar](#compile-as-a-runnable-jar) 
 
    * [Getting Started](#getting-started)
       * [Initialization](#initialization)

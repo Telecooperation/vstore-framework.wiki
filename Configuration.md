@@ -22,7 +22,7 @@ This section explains the layout of the JSON for a matching rule in detail.
             "lng" : <double>
         },
         "radius" : <integer>,
-        "placetypes" : ["<string", ...],
+        "placetypes" : ["<string>", ...],
         "activity" : "<string>",
         "network" :
         {

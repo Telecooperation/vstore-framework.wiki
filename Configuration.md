@@ -86,7 +86,7 @@ Explanation of the properties:
   * __activity__: The user activity which must be given so that the rule is valid. Supported types can be found in the ActivityType enumeration `vstore.framework.context.types.activity`.
   * __network__: Network context which must be given so that the rule is valid. Only one of the following context types should be set. If both are set, WiFi will be preferred.
     * __wifi__: A wifi network context
-      * __isWifiConnected__: true, if WiFi is currently connected. False, if not.
+      * __isWifiConnected__: `true`, if WiFi is currently connected. `false`, if not.
       * __wifiSsid__: The SSID of the wireless network the device is currently connected to.
       * __timestamp__: The unix timestamp of the acquisition of this wifi context in milliseconds.
     * __mobile__: A mobile network context

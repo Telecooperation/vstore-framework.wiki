@@ -1,6 +1,7 @@
 * [Architecture Overview](#architecture-overview)
 * [Interfaces](#interfaces)
 * [Error Codes](#error-codes)
+* [Status Events](#status-events)
 
 ## Architecture Overview
 
@@ -53,3 +54,9 @@ To make it all work, you need the following things besides an instance of the fr
   * The given file cannot be found. Maybe the path is wrong.
 * `MASTERNODE_WRONG_RESPONSE`
   * The master node sent a wrong response.
+
+
+## Status Events
+The framework uses GreenRobot EventBus, to post different status information to the application. 
+All events are listed and explained under this section.
+

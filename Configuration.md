@@ -2,6 +2,8 @@
 
 ## Decision Rule JSON
 
+This section explains the layout of the JSON for a matching rule in detail.
+
 ```
 {
     "uuid" : "<string>",
@@ -66,7 +68,7 @@
 }
 ```
 
-Explanation of the properties:
+### Explanation of the properties:
 
 * __uuid__ : This should be a globally unique identifier, e.g. a UUID
 * __name__ : A name for the rule which you can choose freely. Is displayed to the user in the demo app.

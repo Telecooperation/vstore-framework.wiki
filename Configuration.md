@@ -2,7 +2,7 @@
 
 ## Decision Rule JSON
 
-```json
+```
 {
     "uuid" : "<string>",
     "name" : "<string>",

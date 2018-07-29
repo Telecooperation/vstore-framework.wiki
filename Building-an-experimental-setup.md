@@ -7,12 +7,30 @@ This page gives an overview of how to setup an experimental setup or "testbed", 
 ## Setting up the storage nodes
 
 ### Installation
+1. Setup a Raspberry Pi with the Raspbian OS (for help see the [official documentation](https://www.raspberrypi.org/documentation/setup/))
+2. The general setup instructions of a storage node environment (node.js, MongoDB) can be found in the README of the [vstore-node repository](https://github.com/Telecooperation/vstore-node).
 
 ### Configuration 
+Now each storage node has to be configured on its own. You need to define
+* The listening port of the server
+* The type of the storage node. Possible types are `CLOUDLET`, `GATEWAY`, `CORENET`, `CLOUD` or `PRIVATE_NODE`.
+
+That's it. Now you can run the storage node by typing `node app.js`.
 
 
 ## Setting up the software on an Android device
 
 ### Installation
+Installation of the software on Android requires the following steps:
+
+1. Install the [AWARE framework core](http://jenkins.awareframework.com/job/com.aware.phone/)
+2. Install the AWARE plugins 
+   * [Google Fused Location](http://jenkins.awareframework.com/job/com.aware.plugin.google.fused_location/)
+   * [Google Activity Recognition](http://jenkins.awareframework.com/job/com.aware.plugin.google.activity_recognition/)
+   * [AWARE Ambient Noise](http://jenkins.awareframework.com/job/com.aware.plugin.ambient_noise/)
+
+3. Install our demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox). Currently, this has to be done via Android Studio, or by installing the APK from the [releases](https://github.com/Telecooperation/vstore-android-filebox/releases). For the latter option, you need to enable Unknown Sources on the Android device.
 
 ### Configuration
+Now open the AWARE application on the phone and ensure, that all three plugins are activated.
+Then open the vStore application. On first startup, it will ask you for the address of the master node. Please type it in and confirm. Then it will fetch the global configuration from the master node.

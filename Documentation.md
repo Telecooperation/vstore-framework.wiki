@@ -8,15 +8,33 @@
 ![vStore Architecture](https://fileserver.tk.informatik.tu-darmstadt.de/JG/vstore/framework_architecture.png)
 
 [TODO NICO] Ich glaube, die Grafik müssen wir in zweierlei Hinsicht anpassen: (Könntest du mir eine editierbare Version der Grafik schicken?)
-1.)  "Aware" ersetzen durch etwas generischeres wie "Context Provider" 
-2.)  Der neue zentrale K/V-Store muss rein. Im zuge dessen, würde es sinn machen das mit dem Block "Configuration File" zusammen zu legen?
+
+1.  "Aware" ersetzen durch etwas generischeres wie "Context Provider" 
+
+2.  Der neue zentrale K/V-Store muss rein. Im zuge dessen, würde es sinn machen das mit dem Block "Configuration File" zusammen zu legen?
 
 The general architecture of vStore and its interfaces can be seem in the above figure. The main components of the framework are: 
-* Context aggregator: 
-* Rules: 
-* Matching engine: 
+
+### ContextManager 
+This component is responsible for storing new usage context and to provide interfaces for deleting and retrieving the current usage context.
+The external application should use this component when providing new context information to the framework, mainly when context conditions have changed.
+
+The actual context data has to be provided from the application. This ensures a real platform-independence.
+An example implementation of a context aggregator for Android devices can be found in the code of the demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox). It uses the AWARE framework and plugins, as well as the Google Places API.
+
+Currently, the following context types are implemented:
+* Location: The physical location represented by latitude and longitude, and a timestamp.
+* Places: The large amount of different place types possible are represented by 3 groups: points of interest (POI), event (such as stadiums, city halls and night clubs) and Social (such as restaurants, cafes and bars).
+* Activity: The user's physical activity. Denotes if the user is sitting still, walking, driving or if the activity is unknown.
+* Network: The network context can currently consist of a WiFi context or a cellular network context.
+
+### Rules
+
+
+### Matching engine
 
 To make it all work, you need the following things besides an instance of the framework:
+* Master Node:
 * Configuration:
 * Storage nodes: 
 * Context providers: 

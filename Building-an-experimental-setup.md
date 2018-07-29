@@ -34,3 +34,5 @@ Installation of the software on Android requires the following steps:
 ### Configuration
 Now open the AWARE application on the phone and ensure, that all three plugins are activated.
 Then open the vStore application. On first startup, it will ask you for the address of the master node. Please type it in and confirm. Then it will fetch the global configuration from the master node.
+
+__Important:__ Make sure that the address is correct. Otherwise, no rules and storage node information can be fetched.

@@ -3,6 +3,10 @@
    * [How to create a new context class](#how-to-create-a-new-context-class)
 
 * __[App-Developer HowTos](#app-developer-howtos)__
+   * [Compiling the Framework](#compiling-the-framework)
+      * [as a library](#as-a-library)
+      * [as a runnable jar](#as-a-runnable-jar) 
+
    * [Getting Started](#getting-started)
       * [Initialization](#initialization)
       * [Creating a configuration](#creating-a-configuration)
@@ -13,6 +17,7 @@
          * [Keeping track of the upload state](#keeping-track-of-the-upload-state)
       * [Retrieving a file (`.get()`)](#retrieving-a-file-get)
          * [Keeping track of the download state](#keeping-track-of-the-download-state)
+   * [Using the Framework from Python](#using-the-framework-from-python)
 
 # Framework Extension HowTos
 
@@ -52,6 +57,13 @@ Adding a new context type to the framework is a process of the following steps.
 5. That's it! Now you can pass a context description and rules to the framework which use your context type.
 
 # App-Developer HowTos 
+
+## Compiling the Framework
+
+### Compile as a library
+
+### Compile as a runnable jar
+
 
 ## Getting Started
 
@@ -180,3 +192,8 @@ UploadFailedPermanentlyEvent - Published, when the upload failed permanently (af
 ### Retrieving a file (`.get()`)
 
 #### Keeping track of the download state
+
+
+
+### Using the Framework from Python
+Service Runner, Py4j,

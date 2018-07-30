@@ -30,19 +30,51 @@ Currently, the following context types are implemented:
 
 ### Rules
 
+In our framework, rules are used to make the storage decision and are evaluated by the matching engine, as described later. In vStore, rules can either be defined globally or created individually by the users. A rule specifies certain conditions that have to be fulfilled in order for that rule to be triggered. We specify our rules to consist of three parts:
+
+* __Metadata properties:__ These denote for which MIME type and file size the rule should be taken into account during the matching process.
+
+* __Context triggers:__ These properties determine under which contextual conditions a rule is triggered. Any of the aforementioned contextual information can be specified here. All of the configured context properties have to match the context that is given at the time of evaluating the rule.
+
+* __Decision layers:__ The decision layers determine which storage nodes are chosen for file placement. A rule can consist of several of these layers where each layer constitutes a possible decision outcome. A layer can either be configured to match storage nodes that are of a certain type or that match certain constraints such as bandwidth or distance. A decision layer can also point to one specific storage node. In this case, the file will be stored on this particular node. The decision layers are evaluated only if the first two tiers of the rule (i.e. metadata properties and context triggers) are fulfilled.
+
+In addition, a rule can have a replication factor k, which defines the required number of file replications.
 
 ### Matching engine
 
+The matching engine is the main part of the framework. It makes the decision where to store data, given data, contextual information, a set of available storage nodes and rules as input. The matching process is twofold: First, all rules are evaluated with respect to the configured trigger conditions and the type of data. We only consider rules where these two parts match the input. For instance, a rule that only applied to image files would not be evaluated further if the data the users wants to store is a document. Similarly, for the contextual information, let’s assume the rule specifies that it only applies to files of a certain size and is restricted to a specific location or within a range from a point of interest. If these properties do not match with the file that is to be stored, this particular rule is discarded.
+
+For each of the remaining rules that satisfy the metadata and context triggers of the input data, a score s, 0 <= s <= 100 is computed to determine the most detailed rule, meaning the rule that incorporates the most contextual information.
+
+
+
 To make it all work, you need the following things besides an instance of the framework:
-* Master Node:
-* Configuration:
-* Storage nodes: 
+* Master Node: 
+   The master node serves configuration to the framework clients. This includes
+   * A list of global decision rules
+   * A list of storage nodes currently known
+   * A global key/value lookup service: Requests of file identifiers are served with a json array of identifiers of storage nodes on which the file is stored.
+
+* Storage nodes: These are the devices that are available to store the data. In a real-world deployment, a storage node could be hosted on a variety of devices, either close-by or distant to the user. 
+To take into account this heterogeneity, we define different types of storage nodes. Besides cloud nodes, we consider cloudlets, gateway nodes and nodes in the core net. 
+The latter could be represented by network layer middleboxes, who could have additional capabilities to store data as it passes through those devices. 
+Gateway nodes on the other hand are devices users have a direct wireless connection to, such as WiFi access points or cellular base stations.
+In addition, we also consider private clouds as a type of storage nodes, for instance systems such as ownCloud, that are owned by end users themselves. Including this kind of nodes allows to define storage rules for the storing of private data, i.e., data that is not shared among different users of the framework.
+
 * Context providers: 
+To provide the context-aware file placement feature, it is mandatory to provide the framework with context information. The acquisition of context data is highly platform-dependent, thus it cannot be included in the framework itself. We implemented an exemplary context aggregator in Java for Android devices, which is based on AWARE and Google APIs (see section [ContextManager](#contextmanager) above for details).
 
 
 ## Interfaces (Hier die interfaces nach außen beschreiben. Für context, store/get und die API zu den Storage Nodes)
 ### Application (store/get)
+* `store`: To allow an application to store a file, this interface is provided. This method expects the URI to a file that the framework should store, and a flag which determines if the file should be stored in private or public mode.
+
+* `get`: To allow an application to retrieve a file, this interface is provided. It expects the application to pass a file identifier, and the framework then retrieves this file.
+
+
 ### Context providers
+
+
 ### Storage API
 
 ## Error Codes

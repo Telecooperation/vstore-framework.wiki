@@ -1,5 +1,8 @@
 # Configuration of the framework
 
+* [Decision Rule JSON](#decision-rule-json)
+* [Storage Node JSON](#storage-node-json)
+
 ## Decision Rule JSON
 
 This section explains the layout of the JSON for a matching rule in detail.
@@ -113,4 +116,22 @@ This section explains the layout of the JSON for a matching rule in detail.
   * __storeMultiple__: `true`, if the framework should store a file, which was matched using this rule, on multiple storage nodes based on the decision layers. `false`, if only one node should be used.
   * __replicationFactor__: The maximum number of replication for a file placed using this rule and its decision layers.
   * __delete__: `true`, if this rule should be deleted from a device once it reads the JSON configuration. `false`, if not.
+
+
+## Storage Node JSON
+
+```
+[
+    {
+        "uuid" : "string"
+        "url" : "string",
+        "port" : integer,
+        "type" : "string",
+        "location" : [double, double],
+        "bandwidthDown" : integer,
+        "bandwidthUp" : integer
+    },
+    ...
+]
+```
 

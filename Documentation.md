@@ -20,7 +20,7 @@ This component is responsible for storing new usage context and to provide inter
 The external application should use this component when providing new context information to the framework, mainly when context conditions have changed.
 
 The actual context data has to be provided from the application. This ensures a real platform-independence.
-An example implementation of a context aggregator for Android devices can be found in the code of the demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox). It uses the AWARE framework and plugins, as well as the Google Places API.
+An example implementation of a context aggregator for Android devices can be found in the code of the demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox/tree/master/app/src/main/java/vstore/android_filebox/context_monitor). It uses the AWARE framework and plugins, as well as the Google Places API.
 
 Currently, the following context types are implemented:
 * Location: The physical location represented by latitude and longitude, and a timestamp.

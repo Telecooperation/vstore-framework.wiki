@@ -85,9 +85,11 @@ For context providers, the following interfaces are provided by the framework:
 Communication with storage nodes happens via a defined REST-ful API. The following endpoints are available:
 
 __GET /uuid__
+
 When this route is requested, the node returns its identifier and type.
 
 __POST /file/data__
+
 Route for uploading a new file. The request should be a multipart request and the request body shouldcontain the following fields:
 
 First part of the multipart request:

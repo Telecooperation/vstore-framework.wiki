@@ -32,12 +32,12 @@ Installation of the software on Android requires the following steps:
 3. Install our demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox). Currently, this has to be done via Android Studio.
 Please change the URL of the vStore master in the `Application` class in the package `vstore.android_filebox`.
 
+__Important:__ Make sure that the address is correct. Otherwise, no rules and storage node information can be fetched.
+
 Then press `Run` to install the application on the device.
 
  <!-- Future work: or by installing the APK from the [releases](https://github.com/Telecooperation/vstore-android-filebox/releases). For the latter option, you need to enable Unknown Sources on the Android device. -->
 
-### Configuration
+### Run it
 Now open the AWARE application on the phone and ensure, that all three plugins are activated.
 Then open the vStore application. On first startup, it will fetch the global configuration from the master node. <!-- Future work: it will ask you for the address of the master node. Please type it in and confirm. Then it will fetch the global configuration from the master node. -->
-
-__Important:__ Make sure that the address is correct. Otherwise, no rules and storage node information can be fetched.

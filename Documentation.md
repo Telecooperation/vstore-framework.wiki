@@ -190,3 +190,130 @@ Route for deleting a file. Only the creator of the file can issue a delete reque
 The framework uses GreenRobot EventBus, to post different status information to the application. 
 All events are listed and explained under this section.
 
+Sticky events have to be removed from the EventBus manually by the subscriber function using `EventBus.getDefault().removeStickyEvent(event)`.
+
+For more detailed documentation regarding each event, please see the [JavaDoc documentation](https://github.com/Telecooperation/vstore-framework/tree/master/doc) of the framework
+
+* [Upload-related events](#upload-related-events)
+* [Download-related events](#download-related-events)
+* [Configuration-related events](#configuration-related-events)
+* [Context-related events](#context-related-events)
+* [Error-related events](#error-related-events)
+* [File-related events](#file-related-events)
+* [Rule-related events](#rule-related-events)
+
+### Upload-related events
+
+__AllUploadsDoneEvent__
+
+This event gets published when all uploads are done.
+
+__UploadBeginEvent__
+
+Published when a new upload starts.
+
+__UploadDoneEvent__
+
+This event gets published once a file is done uploading to one storage node.
+
+__UploadDoneCompletelyEvent__
+
+This event gets published, once the file has been uploaded to all required storage nodes.
+
+__UploadFailedEvent__
+
+This event gets published if an upload failed.
+
+__UploadFailedCompletelyEvent__
+
+This event gets published when the download failed completely, regardless of the storage node.
+
+__UploadFailedPermanentlyEvent__
+This event gets published if an upload failed permanently (e.g. because storage node replied with an error)
+
+__UploadStateEvent__
+Gets published regularly during an upload to notify about the current state of a file being uploaded.
+
+
+### Download-related events
+
+__DownloadedFileReadyEvent__
+
+Published when a requested download is ready.
+
+__DownloadFailedEvent__
+
+Published if the download for a file failed.
+
+
+__DownloadProgressEvent__ (sticky)
+
+This event gets published regularly during a file download. 
+
+
+__DownloadStartEvent__
+
+Published when a download for a file starts.
+
+
+__MetadataDownloadFailedEvent__
+
+Published when the download of metadata has failed.
+
+__MetadataEvent__
+
+This event gets published once a request for metadata is done.
+
+__NewThumbnailEvent__
+
+This event is published when a thumbnail has finished downloding
+
+__ThumbnailDownloadFailedEvent__
+
+This event gets published by the framework if the download of a thumbnail failed.
+
+### Configuration-related events
+
+__ConfigDownloadFailedEvent__
+
+This event gets published when the download of the configuration file failed.
+
+__ConfigDownloadSucceededEvent__
+
+This event gets published when the download of the configuration file was successful.
+
+
+### Context-related events
+
+__NewContextEvent__
+
+This event gets published when the Context Aggregator received new context.
+
+
+### Error-related events
+
+__ErrorEvent__
+
+This event gets published if an error in the framework occurred. The different error codes are listed in the enum vstore.framework.error.ErrorCode.
+
+
+### File-related events
+
+__FileDeletedEvent__
+
+This event will be published once a file has been deleted from the vStore framework. This event only gets published if the node the file was saved on has replied that he deleted the file.
+
+__FilesReadyEvent__
+
+This event gets published when your file request you made to the framework is ready. If you want your app to get notified, you need to subscribe to this event.
+
+__NewFilesMatchingContextEvent__
+
+This event gets published by the framework, if a node has responded with files matching the current context. Thus, each event of this type represents the reply of a search from one single node.
+
+### Rule-related events
+
+__RulesReadyEvent__
+
+This event gets published once the framework has fetched the rules from the database.
+

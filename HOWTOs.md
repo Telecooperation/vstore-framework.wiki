@@ -60,9 +60,24 @@ Adding a new context type to the framework is a process of the following steps.
 
 ## Compiling the Framework
 
+The project provided in this repository uses the Gradle buildsystem.
+
 ### Compile as a library
 
+To compile the framework as a library for an Android project, simply put the `vstore-framework` directory into the root directory of the application project.
+Then, add the framework as a module dependency to the app's `build.gradle`file:
+
+```
+dependencies {
+    implementation project(":vstore-framework")
+}
+```
+
 ### Compile as a runnable jar
+
+To compile the framework as a runnable jar (e.g. because you want to use it from Python applications via [py4j](https://github.com/bartdag/py4j)), we included a build target in the framework's `build.gradle`.
+
+To run this, simply call `gradle fatJar`. The resulting file is called `vstore-framework-all-deps-x.y.z.jar` and can be found in the directory `build/libs/`.
 
 
 ## Getting Started

@@ -65,17 +65,97 @@ In addition, we also consider private clouds as a type of storage nodes, for ins
 To provide the context-aware file placement feature, it is mandatory to provide the framework with context information. The acquisition of context data is highly platform-dependent, thus it cannot be included in the framework itself. We implemented an exemplary context aggregator in Java for Android devices, which is based on AWARE and Google APIs (see section [ContextManager](#contextmanager) above for details).
 
 
-## Interfaces (Hier die interfaces nach außen beschreiben. Für context, store/get und die API zu den Storage Nodes)
+## Interfaces 
+
 ### Application (store/get)
+For applications that want to use the framework, the following interfaces are provided:
+
 * `store`: To allow an application to store a file, this interface is provided. This method expects the URI to a file that the framework should store, and a flag which determines if the file should be stored in private or public mode.
 
 * `get`: To allow an application to retrieve a file, this interface is provided. It expects the application to pass a file identifier, and the framework then retrieves this file.
 
 
 ### Context providers
-
+For context providers, the following interfaces are provided by the framework:
+* `provideContext`: Should be used to provide new context to the framework.
+* `persistContext`: Should be used, if the given context should be stored persistently on disk (if it should reloaded the next time the framework is started).
+* `clearCurrentContext`: Enables the application or context provider to clear the context which is currently stored in the framework.
 
 ### Storage API
+Communication with storage nodes happens via a defined REST-ful API. The following endpoints are available:
+
+__GET /uuid__
+When this route is requested, the node returns its identifier and type.
+
+__POST /file/data__
+Route for uploading a new file. The request should be a multipart request and the request body shouldcontain the following fields:
+
+First part of the multipart request:
+
+<table>
+<tr>
+<td>filedata</td><td>The binary file content.</td>
+</tr>
+</table>
+
+Second part of the multipart request:
+
+<table>
+<tr>
+<td>descriptiveName</td><td>The file name that describes the file.</td>
+</tr>
+<tr>
+<td>mimetype</td><td>The mime type of the file (e.g. image/jpeg).</td>
+</tr>
+<tr>
+<td>extension</td><td>The file extension (e.g. jpeg).</td>
+</tr>
+<tr>
+<td>filesize</td><td>The file size in bytes.</td>
+</tr>
+<tr>
+<td>creationdate</td><td>The unix timestamp of the creation date of the file</td>
+</tr>
+<tr>
+<td>isPrivate</td><td>True if the file should be stored for private access only.</td>
+</tr>
+<tr>
+<td>phoneID</td><td>The identifier of the user device that uploads the file.</td>
+</tr>
+<tr>
+<td>context</td><td>The usage context given at the time the file was saved in JSON format.</td>
+</tr>
+</table>
+
+__GET /thumbnail/:uuid/:phoneID__
+
+This is the route for requesting the thumbnail of a file by providing the file identifier. The thumbnail will only be provided if the requested file is not marked as private. If it is marked private, it will only be provided if the identifier of the requesting phone id matches the file creator’s device id in the database.
+
+__GET /file/metadata/full/:uuid/:phoneID__
+
+Route for requesting the full metadata information of a file. Here, the same restrictions as above apply: The metadata is only provided if the file is either marked as public, or if the requesting phone id is the one that initially uploaded the file.
+
+__GET /file/metadata/light/:uuid/:phoneID__
+
+Route for requesting a shorter version of the metadata information of a file. This means, the response will not contain the usage context of the file. Here, the same restrictions as above apply regarding the phone id.
+
+__GET /file/data/:uuid/:phoneID__
+
+Route for downloading the full file by its identifier. Here, the same restrictions as above regarding the
+phone id also apply.
+
+__GET /file/mimetype/:uuid/:phoneID__
+
+Route for requesting the mime type of the file that matches the provided identifier.
+
+__POST /file/search__
+
+Route for retrieving a file list based on the context passed as parameter. In the request body parameter "context", the desired context entities should be listed and the node will reply with the identifiers of the matching files in a JSON array.
+
+__DELETE /file/:uuid/:phoneID__
+
+Route for deleting a file. Only the creator of the file can issue a delete request by providing his phone id.
+
 
 ## Error Codes
 * `BASE_DIRECTORY_DOES_NOT_EXIST`

@@ -213,4 +213,5 @@ UploadFailedPermanentlyEvent - Published, when the upload failed permanently (af
 
 
 ### Using the Framework from Python
-Service Runner, Py4j,
+Since the framework is written in Java, we use [py4j](https://github.com/bartdag/py4j) to access the framework functionality from Python.
+For more details, see the example [python_bindings.py](https://github.com/Telecooperation/vstore-framework/blob/master/examples/python_bindings.py)

@@ -212,23 +212,24 @@ __UploadBeginEvent__
 
 Published when a new upload starts.
 
-__UploadDoneEvent__
+__UploadDoneEvent__ (sticky)
 
 This event gets published once a file is done uploading to one storage node.
 
-__UploadDoneCompletelyEvent__
+__UploadDoneCompletelyEvent__ (sticky)
 
 This event gets published, once the file has been uploaded to all required storage nodes.
 
-__UploadFailedEvent__
+__UploadFailedEvent__ (sticky)
 
 This event gets published if an upload failed.
 
-__UploadFailedCompletelyEvent__
+__UploadFailedCompletelyEvent__ (sticky)
 
 This event gets published when the download failed completely, regardless of the storage node.
 
-__UploadFailedPermanentlyEvent__
+__UploadFailedPermanentlyEvent__ (sticky)
+
 This event gets published if an upload failed permanently (e.g. because storage node replied with an error)
 
 __UploadStateEvent__
@@ -237,38 +238,35 @@ Gets published regularly during an upload to notify about the current state of a
 
 ### Download-related events
 
-__DownloadedFileReadyEvent__
+__DownloadedFileReadyEvent__ (sticky)
 
 Published when a requested download is ready.
 
-__DownloadFailedEvent__
+__DownloadFailedEvent__ (sticky)
 
 Published if the download for a file failed.
-
 
 __DownloadProgressEvent__ (sticky)
 
 This event gets published regularly during a file download. 
 
-
 __DownloadStartEvent__
 
 Published when a download for a file starts.
 
-
-__MetadataDownloadFailedEvent__
+__MetadataDownloadFailedEvent__ (sticky)
 
 Published when the download of metadata has failed.
 
-__MetadataEvent__
+__MetadataEvent__ (sticky)
 
 This event gets published once a request for metadata is done.
 
-__NewThumbnailEvent__
+__NewThumbnailEvent__ (sticky)
 
 This event is published when a thumbnail has finished downloding
 
-__ThumbnailDownloadFailedEvent__
+__ThumbnailDownloadFailedEvent__ (sticky)
 
 This event gets published by the framework if the download of a thumbnail failed.
 
@@ -303,17 +301,17 @@ __FileDeletedEvent__
 
 This event will be published once a file has been deleted from the vStore framework. This event only gets published if the node the file was saved on has replied that he deleted the file.
 
-__FilesReadyEvent__
+__FilesReadyEvent__ (sticky)
 
 This event gets published when your file request you made to the framework is ready. If you want your app to get notified, you need to subscribe to this event.
 
-__NewFilesMatchingContextEvent__
+__NewFilesMatchingContextEvent__ (sticky)
 
 This event gets published by the framework, if a node has responded with files matching the current context. Thus, each event of this type represents the reply of a search from one single node.
 
 ### Rule-related events
 
-__RulesReadyEvent__
+__RulesReadyEvent__ (sticky)
 
 This event gets published once the framework has fetched the rules from the database.
 

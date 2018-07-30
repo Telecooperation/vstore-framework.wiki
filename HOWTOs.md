@@ -208,8 +208,19 @@ UploadFailedPermanentlyEvent - Published, when the upload failed permanently (af
 
 ### Retrieving a file (`.get()`)
 
+To retrieve a file, the method `getFile()` of the VStore class should be used.
+Please pass it the file identifier and the target output directory as parameters. 
+
+The progress of the download will then be published in different events:
+
 #### Keeping track of the download state
 
+```
+DownloadedFileReadyEvent (sticky) - Published when a requested download is ready.
+DownloadFailedEvent (sticky) - Published if the download for a file failed.
+DownloadProgressEvent (sticky) - This event gets published regularly during a file download. 
+DownloadStartEvent - Published when a download for a file starts.
+```
 
 
 ### Using the Framework from Python

@@ -123,13 +123,13 @@ This section explains the layout of the JSON for a matching rule in detail.
 ```
 [
     {
-        "uuid" : "string"
-        "url" : "string",
-        "port" : integer,
-        "type" : "string",
-        "location" : [double, double],
-        "bandwidthDown" : integer,
-        "bandwidthUp" : integer
+        "uuid" : "<string>"
+        "url" : "<string>",
+        "port" : <integer>,
+        "type" : "<string>",
+        "location" : [<double>, <double>],
+        "bandwidthDown" : <integer>,
+        "bandwidthUp" : <integer>
     },
     ...
 ]

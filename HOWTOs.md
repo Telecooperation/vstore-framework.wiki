@@ -77,7 +77,9 @@ dependencies {
 
 To compile the framework as a runnable jar (e.g. because you want to use it from Python applications via [py4j](https://github.com/bartdag/py4j)), we included a build target in the framework's `build.gradle`.
 
-To run this, simply call `gradle fatJar`. The resulting file is called `vstore-framework-all-deps-x.y.z.jar` and can be found in the directory `build/libs/`.
+To run this, simply execute the command `gradle fatJar`. The resulting file is called `vstore-framework-all-deps-x.y.z.jar` and can be found in the directory `build/libs/`.
+
+To run it, execute the command `java -jar vstore-framework-all-deps-x.y.z.jar`.
 
 
 ## Getting Started

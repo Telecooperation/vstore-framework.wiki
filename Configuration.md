@@ -107,7 +107,7 @@ This section explains the layout of the JSON for a matching rule in detail.
   * __decisions__: An array of decision layers, which are evaluated once a rule is executed.
     * __isSpecific__: `true`, if a file should be placed on a specific node when this decision layer is evaluated.
     * __specificNodeId__: Only relevant, if `isSpecific` is set to `true`. In this case, it specifies the identifier of the specific storage node.
-    * __selectedType__: The type of the target storage node of this decision layer (for supported types, see the NodeType enumeration in `vstore.framework.node.NodeType`).
+    * __targetType__: The type of the target storage node of this decision layer (for supported types, see the NodeType enumeration in `vstore.framework.node.NodeType`).
     * __minRadius__: The minimum radius, inside which a target node must be located (around the location of the context) that was given at the time the file was stored.
     * __maxRadius__: The maximum radius, inside which a target node is allowed to be located (around the location of the context) that was given at the time the file was stored.
     * __minBwUp__: The minimum upstream bandwidth of the target node in MBit/s.

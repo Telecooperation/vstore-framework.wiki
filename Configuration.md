@@ -56,7 +56,7 @@ This section explains the layout of the JSON for a matching rule in detail.
         {
             "isSpecific": <boolean>,
             "specificNodeId" : "<string>>,
-            "selectedType" : "<string>",
+            "targetType" : "<string>",
             "minRadius" : <float>,
             "maxRadius" : <float>,
             "minBwUp" : <integer>,

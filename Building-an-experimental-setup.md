@@ -20,7 +20,7 @@ You need to define
 That's it. Now you can run the storage node by typing `node app.js`.
 
 
-## Setting up the storage nodes
+## Setting up the master node
 
 For installation and configuration of the master node, see the README of the [vstore-master repository](https://github.com/Telecooperation/vstore-master).
 

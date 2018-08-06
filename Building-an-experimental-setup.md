@@ -11,7 +11,9 @@ This page gives an overview of how to setup an experimental setup or "testbed", 
 2. The general setup instructions of a storage node environment (node.js, MongoDB) can be found in the README of the [vstore-node repository](https://github.com/Telecooperation/vstore-node).
 
 ### Configuration 
-Now each storage node has to be configured on its own. You need to define
+Now each storage node has to be configured on its own. This happens in the first two lines of the file [app.js](https://github.com/Telecooperation/vstore-node/blob/master/app.js).
+
+You need to define
 * The listening port of the server
 * The type of the storage node. Possible types are `CLOUDLET`, `GATEWAY`, `CORENET`, `CLOUD` or `PRIVATE_NODE`.
 
@@ -35,8 +37,6 @@ Please change the URL of the vStore master in the `Application` class in the pac
 __Important:__ Make sure that the address is correct. Otherwise, no rules and storage node information can be fetched.
 
 Then press `Run` to install the application on the device.
-
- <!-- Future work: or by installing the APK from the [releases](https://github.com/Telecooperation/vstore-android-filebox/releases). For the latter option, you need to enable Unknown Sources on the Android device. -->
 
 ### Run it
 Now open the AWARE application on the phone and ensure, that all three plugins are activated.

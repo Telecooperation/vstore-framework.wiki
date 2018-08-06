@@ -20,6 +20,11 @@ You need to define
 That's it. Now you can run the storage node by typing `node app.js`.
 
 
+## Setting up the storage nodes
+
+For installation and configuration of the master node, see the README of the [vstore-master repository](https://github.com/Telecooperation/vstore-master).
+
+
 ## Setting up the software on an Android device
 
 ### Installation

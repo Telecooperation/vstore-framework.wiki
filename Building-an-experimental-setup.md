@@ -32,7 +32,7 @@ Installation of the software on Android requires the following steps:
    * [AWARE Ambient Noise](http://jenkins.awareframework.com/job/com.aware.plugin.ambient_noise/)
 
 3. Install our demo application [vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox). Currently, this has to be done via Android Studio.
-Please change the URL of the vStore master in the `Application` class in the package `vstore.android_filebox`.
+Please change the URL of the vStore master in the [`Application`](https://github.com/Telecooperation/vstore-android-filebox/blob/master/app/src/main/java/vstore/android_filebox/Application.java#L45) class in the package `vstore.android_filebox`.
 
 __Important:__ Make sure that the address is correct. Otherwise, no rules and storage node information can be fetched.
 
@@ -40,4 +40,4 @@ Then press `Run` to install the application on the device.
 
 ### Run it
 Now open the AWARE application on the phone and ensure, that all three plugins are activated.
-Then open the vStore application. On first startup, it will fetch the global configuration from the master node. <!-- Future work: it will ask you for the address of the master node. Please type it in and confirm. Then it will fetch the global configuration from the master node. -->
+Then open the vStore application. On first startup, it will fetch the global configuration from the master node. 

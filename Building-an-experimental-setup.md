@@ -44,5 +44,5 @@ __Important:__ Make sure that the address is correct. Otherwise, no rules and st
 Then press `Run` to install the application on the device.
 
 ### Run it
-Now open the AWARE application on the phone and ensure, that all three plugins are activated.
-Then open the vStore application. On first startup, it will fetch the global configuration from the master node. 
+Now open the AWARE application on the phone and __ensure, that all three plugins are activated.__
+Then open the vStore application. On startup, it will fetch the global configuration from the master node. 

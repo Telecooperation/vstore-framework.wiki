@@ -1,9 +1,7 @@
-Here we give you a short overview over the other repositories related to the vStore Framework:
-
 # __[vstore-android-filebox](https://github.com/Telecooperation/vstore-framework)__
-A sample application for android, which enables users to store, retrieve and share files based on the vstore-framework. The following features are implemented:
-* Rule creation / deletion with a nice GUI
-* Context Visualizer: displays the current usage context
+An Android application that enables users to store, retrieve and share files using the vstore-framework. The following features are implemented:
+* Rule creation / deletion via a GUI
+* Context Visualizer: Displays the current usage context
 * My Files: This view shows the files a user has uploaded from the device
 * Search files by context: Uses the framework to show files that are related to the current usage context of the user
 * Generation of a QR code for a stored file (includes the unique identifier of the file)

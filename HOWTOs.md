@@ -1,8 +1,8 @@
 
-* __[Framework Extension HowTos](#framework-extension-howtos)__
+* __[Framework Extension](#framework-extension)__
    * [How to create a new context class](#how-to-create-a-new-context-class)
 
-* __[App-Developer HowTos](#app-developer-howtos)__
+* __[App Development](#app-development)__
    * [Compiling the Framework](#compiling-the-framework)
       * [Compile as a library](#compile-as-a-library)
       * [Compile as a runnable jar](#compile-as-a-runnable-jar) 
@@ -19,7 +19,7 @@
          * [Keeping track of the download state](#keeping-track-of-the-download-state)
    * [Using the Framework from Python](#using-the-framework-from-python)
 
-# Framework Extension HowTos
+# Framework Extension
 
 ## How to create a new context class
 (This process still requires some work to do, we plan to simplify this in future versions of the framework.)
@@ -56,7 +56,7 @@ Adding a new context type to the framework is a process of the following steps.
 
 5. That's it! Now you can pass a context description and rules to the framework which use your context type.
 
-# App-Developer HowTos 
+# App Development
 
 ## Compiling the Framework
 

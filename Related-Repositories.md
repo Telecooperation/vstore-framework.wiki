@@ -1,4 +1,4 @@
-# __[vstore-android-filebox](https://github.com/Telecooperation/vstore-framework)__
+# __[vstore-android-filebox](https://github.com/Telecooperation/vstore-android-filebox)__
 An Android application that enables users to store, retrieve and share files using the vstore-framework. The following features are implemented:
 * Rule creation / deletion via a GUI
 * Context Visualizer: Displays the current usage context
